@@ -8,6 +8,6 @@ import java.util.UUID;
 
 public interface TransactionRepository extends JpaRepository<Transaction,UUID> {
 
-public List<Transaction> findByAccount_AccountId(UUID accountId);
+    List<Transaction> findByAccount_Id(UUID accountId);
 
 }

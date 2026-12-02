@@ -1,6 +1,5 @@
 package service;
 
-import domain.Account;
 import domain.Transaction;
 import domain.TransactionType;
 import org.springframework.stereotype.Service;
@@ -24,7 +23,7 @@ public class AccountService {
 
     public BigDecimal calculateBalance(UUID accountId) {
         BigDecimal balance = BigDecimal.ZERO;
-        List<Transaction> transactionList = transactionRepository.findByAccount_AccountId(accountId);
+        List<Transaction> transactionList = transactionRepository.findByAccount_Id(accountId);
         for (Transaction transaction : transactionList) {
             if (transaction.getTransactionType() == TransactionType.CREDIT) {
                 balance = balance.add(transaction.getValue());

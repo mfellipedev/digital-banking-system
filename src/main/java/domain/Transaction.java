@@ -19,7 +19,9 @@ public class Transaction {
     @JoinColumn(name = "account_id", nullable = false)
     private Account account;
 
-    public Transaction(LocalDateTime date, BigDecimal value, TransactionType transactionType, Account account) {
+    public Transaction(BigDecimal value, TransactionType transactionType, Account account) {
+        validValue(value);
+
         this.value = value;
         this.transactionType = transactionType;
         this.date = LocalDateTime.now();
@@ -27,6 +29,13 @@ public class Transaction {
     }
 
     public Transaction() {
+    }
+
+    private void validValue(BigDecimal value) {
+        BigDecimal MINIMUM_VALUE = new BigDecimal("0.01");
+        if (value.compareTo(MINIMUM_VALUE) < 0) {
+            throw new IllegalArgumentException("value must be greater than or equal to 0.01");
+        }
     }
 
     public void setTransactionType(TransactionType transactionType) {
@@ -39,10 +48,6 @@ public class Transaction {
 
     public void setValue(BigDecimal value) {
         this.value = value;
-    }
-
-    public void setDate(LocalDateTime date) {
-        this.date = date;
     }
 
     public void setAccount(Account account) {

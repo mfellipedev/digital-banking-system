@@ -14,9 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import static domain.TransactionType.CREDIT;
-import static domain.TransactionType.DEBIT;
-
 public class AccountServiceTest {
     private AccountRepository accountRepository;
     private TransactionRepository transactionRepository;
@@ -49,7 +46,7 @@ public class AccountServiceTest {
         Transaction transaction = createTransaction(new BigDecimal("100.00"), TransactionType.CREDIT);
         List<Transaction> transactions = new ArrayList<>();
         transactions.add(transaction);
-        Mockito.when(transactionRepository.findByAccount_AccountId(accountId)).thenReturn(transactions);
+        Mockito.when(transactionRepository.findByAccount_Id(accountId)).thenReturn(transactions);
 
         Assertions.assertEquals(new BigDecimal("100.00"), accountService.calculateBalance(accountId));
     }
@@ -62,7 +59,7 @@ public class AccountServiceTest {
         transactions.add(transaction);
         transactions.add(transactionDebit);
 
-        Mockito.when(transactionRepository.findByAccount_AccountId(accountId)).thenReturn(transactions);
+        Mockito.when(transactionRepository.findByAccount_Id(accountId)).thenReturn(transactions);
         Assertions.assertEquals(new BigDecimal("10.00"), accountService.calculateBalance(accountId));
     }
 }

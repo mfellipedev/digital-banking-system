@@ -3,7 +3,6 @@ package service;
 import domain.Account;
 import domain.Transaction;
 import domain.TransactionType;
-import jakarta.validation.constraints.AssertFalse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,8 +13,6 @@ import repository.TransactionRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -29,7 +26,8 @@ public class TransactionServiceTest {
     void setUp() {
         transactionRepository = Mockito.mock(TransactionRepository.class);
         accountRepository = Mockito.mock(AccountRepository.class);
-        transactionService = new TransactionService(accountRepository, transactionRepository);}
+        transactionService = new TransactionService(accountRepository, transactionRepository);
+    }
 
     @Test
     void shouldReturnTransaction() {
@@ -52,10 +50,11 @@ public class TransactionServiceTest {
 
         Assertions.assertNotNull(transactionSave);
         Assertions.assertEquals(value, transactionSave.getValue());
-        Assertions.assertEquals(type,transactionSave.getTransactionType());
+        Assertions.assertEquals(type, transactionSave.getTransactionType());
         Assertions.assertSame(account, transactionSave.getAccount());
         Assertions.assertFalse(transactionSave.getDate().isBefore(before));
         Assertions.assertFalse(transactionSave.getDate().isAfter(after));
 
     }
+
 }

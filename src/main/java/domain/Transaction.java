@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
@@ -20,7 +21,11 @@ public class Transaction {
     private Account account;
 
     public Transaction(BigDecimal value, TransactionType transactionType, Account account) {
+        valueIsNotNull(value);
+        typeIsNotNull(transactionType);
+        accountIsNotNull(account);
         validValue(value);
+        value = normalizeScale(value);
 
         this.value = value;
         this.transactionType = transactionType;
@@ -36,6 +41,27 @@ public class Transaction {
         if (value.compareTo(MINIMUM_VALUE) < 0) {
             throw new IllegalArgumentException("value must be greater than or equal to 0.01");
         }
+    }
+
+    private void valueIsNotNull(BigDecimal value) {
+        Objects.requireNonNull(value, "The value must not be null.");
+    }
+
+    private void typeIsNotNull(TransactionType transactionType) {
+        Objects.requireNonNull(transactionType, "The transaction type must not be null.");
+    }
+
+
+    private BigDecimal normalizeScale(BigDecimal value) {
+        try {
+            return value.setScale(2);
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("The value must be adjustable to a scale of 2 without precision loss");
+        }
+    }
+
+    private void accountIsNotNull(Account account) {
+        Objects.requireNonNull(account, "The account must not be null.");
     }
 
     public void setTransactionType(TransactionType transactionType) {

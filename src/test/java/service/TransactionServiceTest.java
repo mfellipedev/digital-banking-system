@@ -57,4 +57,16 @@ public class TransactionServiceTest {
 
     }
 
+    @Test
+    void shouldThrowIllegalArgumentExceptionWhenAccountNotFound() {
+        UUID accountId = UUID.randomUUID();
+        Mockito.when(accountRepository.findById(accountId)).thenReturn(Optional.empty());
+
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            Transaction transaction = transactionService.createTransaction(accountId, new BigDecimal("100.00"), TransactionType.CREDIT);
+        });
+        Assertions.assertEquals("Account not found.", exception.getMessage());
+        Mockito.verify(transactionRepository,Mockito.never()).save(Mockito.any());
+    }
+
 }

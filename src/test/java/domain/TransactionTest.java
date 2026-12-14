@@ -22,7 +22,7 @@ public class TransactionTest {
     }
 
     @Test
-    void shouldThrowExecutionWhenScaleIsGreaterThanTwo() {
+    void shouldThrowExceptionWhenScaleIsGreaterThanTwo() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             new Transaction(new BigDecimal("100.005"), TransactionType.CREDIT, new Account());
         });

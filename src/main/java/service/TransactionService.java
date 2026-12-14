@@ -3,13 +3,14 @@ package service;
 import domain.Account;
 import domain.Transaction;
 import domain.TransactionType;
+import org.springframework.stereotype.Service;
 import repository.AccountRepository;
 import repository.TransactionRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
-
+@Service
 public class TransactionService {
     private AccountRepository accountRepository;
     private TransactionRepository transactionRepository;

@@ -33,7 +33,7 @@ public class Transaction {
         this.account = account;
     }
 
-    public Transaction() {
+    protected Transaction() {
     }
 
     private void validValue(BigDecimal value) {
@@ -62,22 +62,6 @@ public class Transaction {
 
     private void accountIsNotNull(Account account) {
         Objects.requireNonNull(account, "The account must not be null.");
-    }
-
-    public void setTransactionType(TransactionType transactionType) {
-        this.transactionType = transactionType;
-    }
-
-    public void setTransactionId(UUID transactionId) {
-        this.transactionId = transactionId;
-    }
-
-    public void setValue(BigDecimal value) {
-        this.value = value;
-    }
-
-    public void setAccount(Account account) {
-        this.account = account;
     }
 
     public TransactionType getTransactionType() {

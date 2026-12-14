@@ -1,5 +1,6 @@
 package service;
 
+import domain.Account;
 import domain.Transaction;
 import domain.TransactionType;
 import org.junit.jupiter.api.Assertions;
@@ -27,10 +28,7 @@ public class AccountServiceTest {
     }
 
     private Transaction createTransaction(BigDecimal value, TransactionType type) {
-        Transaction transaction = new Transaction();
-        transaction.setValue(value);
-        transaction.setTransactionType(type);
-        return transaction;
+        return new Transaction(value, type, new Account());
     }
 
     @Test
@@ -50,6 +48,7 @@ public class AccountServiceTest {
 
         Assertions.assertEquals(new BigDecimal("100.00"), accountService.calculateBalance(accountId));
     }
+
     @Test
     void shouldSubtractAmountWhenAccountHasOneDebit() {
         UUID accountId = UUID.randomUUID();

@@ -18,5 +18,20 @@ private UUID id;
     @CPF
     @Column(unique = true)
     private String cpf;
-    private String password;
+    private String passwordHash;
+
+    public User(){}
+    public User(String cpf, String passwordHash){
+        this.cpf = normalizeCpf(cpf);
+        this.passwordHash = passwordHash;
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
+    private String normalizeCpf(String cpf) {
+        cpf = cpf.trim();
+        return cpf.replace("-","").replace(".","").replace(",","").replace(" ","");
+    }
 }

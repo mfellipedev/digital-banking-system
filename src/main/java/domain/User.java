@@ -1,8 +1,12 @@
 package domain;
 
+import ch.qos.logback.core.joran.conditional.IfAction;
 import jakarta.persistence.*;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
 import org.hibernate.validator.constraints.br.CPF;
 
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
@@ -22,7 +26,13 @@ private UUID id;
 
     public User(){}
     public User(String cpf, String passwordHash){
+        Objects.requireNonNull(cpf,"CPF must not be null.");
+        Objects.requireNonNull(passwordHash,"passwordHash must not be null.");
         this.cpf = normalizeCpf(cpf);
+        Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
+        if(!validator.validate(this).isEmpty()){
+            throw new IllegalArgumentException("CPF invalid.");
+        }
         this.passwordHash = passwordHash;
     }
 
@@ -33,5 +43,8 @@ private UUID id;
     private String normalizeCpf(String cpf) {
         cpf = cpf.trim();
         return cpf.replace("-","").replace(".","").replace(",","").replace(" ","");
+
     }
+
+
 }

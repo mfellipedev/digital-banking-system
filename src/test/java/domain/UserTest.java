@@ -74,4 +74,34 @@ public class UserTest {
         User user = new User(cpf, passwordHash);
         Assertions.assertEquals(cpfFormated, user.getCpf());
     }
+
+    @Test
+    public void shouldThrowExceptionWhenCpfIsNull() {
+        String cpf = null;
+        String passwordHash = "password";
+        Exception exception = Assertions.assertThrows(NullPointerException.class, () -> {
+            new User(cpf, passwordHash);
+        });
+        Assertions.assertEquals("CPF must not be null.",exception.getMessage());
+    }
+
+    @Test
+    public void shouldThrowExceptionWhenPasswordHashIsNull() {
+        String cpf = "01000081001";
+        String passwordHash = null;
+        Exception exception = Assertions.assertThrows(NullPointerException.class, () -> {
+            new User(cpf, passwordHash);
+        });
+        Assertions.assertEquals("passwordHash must not be null.",exception.getMessage());
+    }
+
+    @Test
+    public void shouldThrowExceptionWhenCpfIsInvalid(){
+        String cpf = "11111111111";
+        String passwordHash = "password";
+        Exception exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new User(cpf, passwordHash);
+        });
+        Assertions.assertFalse(exception.getMessage().contains(cpf));
+    }
 }
